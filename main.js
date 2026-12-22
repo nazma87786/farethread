@@ -11,6 +11,7 @@ import {
   digits,
 } from './model.js';
 import { verify } from './proof.js';
+import { demoExpenseCents, maxExpenseCents, runEncryptedExpenseDemo } from './fhe-demo.js';
 const $ = (s) => document.querySelector(s);
 const dialog = $('dialog'),
   form = $('form');
@@ -142,7 +143,43 @@ function render() {
  <section class="panel plan"><h2>Reimbursement plan</h2>
  ${total === null ? '<p>Set missing rates to calculate transfers.</p>' : payments.map((p) => `<div class="row"><span>${esc(people[p.from])} → ${esc(people[p.to])}</span><b>${money(p.amount)}</b></div>`).join('') || '<p>Everyone is settled.</p>'}
  ${total !== null && unverified ? '<small>Estimate · includes unverified rates</small>' : ''}
- ${total !== null && payments.length ? button('copy', 'Copy plan', 'copy') : ''}</section></aside></div>`;
+ ${total !== null && payments.length ? button('copy', 'Copy plan', 'copy') : ''}</section>
+ <section class="panel"><h2>Encrypted expense demo</h2>
+ <p>Sum three synthetic euro expenses with Primus FHE.</p>
+ ${button('fhe', 'Open demo', 'copy')}</section></aside></div>`;
+}
+function encryptedExpenseDemo() {
+  const fields = demoExpenseCents.map((cents, i) =>
+    `<label>Expense ${i + 1}<input name="cents" type="number" inputmode="numeric" min="0" max="${maxExpenseCents}" step="1" required value="${cents}"></label>`,
+  ).join('');
+  open(
+    'Encrypted expense demo',
+    `<small>Synthetic amounts in euro cents. Experimental Primus BFV parameters.</small>
+ <div id="fhe-amounts">${fields}</div>
+ <p role="status" id="fhe-result"></p>`,
+    async (data) => {
+      const amounts = data.getAll('cents').map(Number);
+      const result = $('#fhe-result');
+      const run = form.querySelector('.bottom .dark');
+      const inputs = [...form.querySelectorAll('#fhe-amounts input')];
+      run.disabled = true;
+      for (const input of inputs) input.disabled = true;
+      result.textContent = 'Running Primus FHE…';
+      try {
+        const total = await runEncryptedExpenseDemo(amounts);
+        const expected = amounts.reduce((sum, cents) => sum + cents, 0);
+        check(total === expected, 'The decrypted total did not match the expected sum.');
+        result.textContent = `Decrypted total · ${money(total, 'EUR')} (${total} cents)`;
+      } catch (err) {
+        result.textContent = err.message || 'The Primus demo could not run.';
+      } finally {
+        run.disabled = false;
+        for (const input of inputs) input.disabled = false;
+      }
+    },
+    'Run demo',
+  );
+  $('#fhe-amounts').oninput = () => { $('#fhe-result').textContent = ''; };
 }
 function editTrip(fresh) {
   const t = fresh
@@ -328,6 +365,9 @@ document.onclick = async (e) => {
         break;
       case 'rate':
         rate(ids(trip)[i]);
+        break;
+      case 'fhe':
+        encryptedExpenseDemo();
         break;
       case 'save':
         download(trip, 'trip');

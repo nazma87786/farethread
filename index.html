@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#173a30" />
+    <title>Farethread · Split trip expenses</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <div class="brand">
+          <img width="34" height="34" src="/logo.svg" alt="" />farethread
+        </div>
+        <nav>
+          <button data-action="load">Import</button
+          ><button data-action="save">Export</button
+          ><button data-action="new" class="dark">New trip</button>
+        </nav>
+      </div>
+    </header>
+    <main class="wrap" id="app"></main>
+    <dialog><form></form></dialog>
+    <input hidden type="file" id="file" accept=".json,application/json" />
+    <div id="notice" role="status"></div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

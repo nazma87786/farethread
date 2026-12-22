@@ -1,0 +1,31 @@
+✔ remainder follows participant order (4.57925ms)
+✔ USD historical conversion (0.11025ms)
+✔ half-cent rounds up (0.041291ms)
+✔ zero decimal currencies in both directions (0.0835ms)
+✔ partial group, payer excluded (0.142459ms)
+✔ missing prices block settlement (0.124ms)
+✔ preview export and independent recalculation (0.168167ms)
+✔ 500 deterministic ledgers settle to zero (17.578958ms)
+✔ reject negative (0.241584ms)
+✔ reject zero (0.219792ms)
+✔ reject precision (0.077167ms)
+✔ reject date (0.034916ms)
+✔ reject future (0.026875ms)
+✔ reject payer (0.02775ms)
+✔ reject duplicate (0.026708ms)
+✔ reject empty (0.028708ms)
+✔ reject currency (0.025958ms)
+✔ reject duplicate people (0.033334ms)
+✔ reject arbitrary outbound source (0.0485ms)
+✔ reject mismatched pair and observation (0.06675ms)
+✔ reject unsigned verified label (0.045792ms)
+✔ reject missing evidence, altered source, malformed signature and altered data (1.436541ms)
+✔ no proof access without operator authorization (0.152584ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.210208
